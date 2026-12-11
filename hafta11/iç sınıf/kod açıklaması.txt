@@ -1,0 +1,9 @@
+Derste yürütme sırası
+
+Önce ayrı sınıf olarak yazın. Islem'i kendi dosyasında yazmaya başlayın: sahip, bakiye ve islemSayaci için ya constructor'a üç parametre daha eklemeniz ya da Hesap'a getter/setter açmanız gerekir. Üstelik constructor public olmak zorunda, yani main'de herkes new Islem("YATIRMA", 1000000) yazıp sahte kayıt üretebilir. İç sınıfa ihtiyaç buradan doğar.
+İçeri taşıyın. Üç şeyi gösterin: iç sınıf, dış sınıfın private alanlarına (bakiye, sahip, islemSayaci) doğrudan erişiyor; constructor private olduğu hâlde Hesap onu çağırabiliyor; çıktıda Ali'nin işlemleri "Ali", Ayşe'ninki "Ayşe" yazıyor ve numaralar her hesapta 1'den başlıyor. Yani her Islem nesnesi belirli bir Hesap nesnesine bağlı.
+Dışarıdan oluşturmayı deneyin. main'de ali.new Islem("YATIRMA", 1000000) yazın: Islem(String,double) has private access in Hesap.Islem. Kapsülleme iç sınıfla birlikte güçlendi.
+Tuhaf sözdizimini gösterin. Constructor'ı geçici olarak public yapın. new Hesap.Islem("YATIRMA", 5) derlenmez: an enclosing instance that contains Hesap.Islem is required. Doğrusu Hesap.Islem i = ali.new Islem("YATIRMA", 5);. Bu satır, iç sınıf nesnesinin bir dış nesne olmadan var olamayacağının kanıtıdır.
+Gölgeleme (shadowing). sonBakiye alanının adını bakiye yapın; artık iç ve dış sınıfta aynı adlı alan var. this.bakiye iç sınıfınkini, Hesap.this.bakiye dış sınıfınkini gösterir: this.bakiye = Hesap.this.bakiye;
+static ile karşılaştırma. public static class Islem yazın, üç hata çıkar: non-static variable bakiye cannot be referenced from a static context (islemSayaci ve sahip için de). Static iç sınıf bir dış nesneye bağlı değildir, yalnızca isim olarak içeridedir.
+bin klasörünü açın. Hesap$Islem.class dosyasını gösterin: derleyici için iç sınıf ayrı bir sınıftır, adı dış sınıfınkiyle birleşir.
